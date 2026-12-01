@@ -77,7 +77,6 @@ if st.button("Analyze"):
             st.write(f"Estimated travel time: {r['travel_hours']:g} h "
                      f"(-{r['location_penalty']:g} points)")
         for label, key in [("Matching skills (stated in resume)", "matched_skills"),
-                           ("Assumed skills (not stated, inferred from experience)", "inferred_skills"),
                            ("Missing or unclear qualifications", "missing_qualifications"),
                            ("Relevant experience", "relevant_experience"),
                            ("Recommendations", "recommendations"),
