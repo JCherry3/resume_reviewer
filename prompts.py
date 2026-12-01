@@ -11,13 +11,12 @@ SYSTEM = (
 ANALYSIS_PROMPT = """Review the RESUME against the JOB DESCRIPTION.
 
 Field rules:
-- "matched_skills": Skills/technologies the JOB asks for that the RESUME mentions. Try rephrasing said skills/technologies as well as the wording of the resume to find matches. No duplicates.
-- "inferred_skills": Skills/technologies the JOB asks for that you infer the candidate has based on the RESUME. No duplicates.
-- "missing_qualifications": Skills/technologies the JOB asks for that are not mentioned in matched_skills or inferred_skills. No duplicates.
+- "matched_skills": Skills/technologies the JOB asks for that you can assume the candidate has from reading the RESUME. No duplicates.
+- "missing_qualifications": Skills/technologies the JOB asks for that are not mentioned in matched_skills. No duplicates.
 - "relevant_experience": Short descriptions of jobs/projects in the RESUME that are relevant to the JOB.
 - "recommendations": concrete, honest ways to improve the RESUME for this JOB (for example, stating inferred skills explicitly if the candidate really has them). Do not suggest claiming experience the candidate lacks. Do not suggest experience and skills listed in matched_skills, inferred_skills, or relevant_experience.
 - "suggested_keywords": Important terms from the JOB that are not referenced in the RESUME.
-- "experience_relevance": integer 0-100, how relevant the items in matched_skills, inferred_skills, and relevant_experience are to the JOB. Reduce the number for important skills/technologies in missing_qualifications.
+- "experience_relevance": integer 0-100, how relevant the items in matched_skills and relevant_experience are to the JOB. Reduce the number for important skills/technologies in missing_qualifications. (for example, if a candidate has many matched_skills and relevant_experience plus no missing qualifications they should get 100)
 - "location_status": one of "remote", "onsite", "unclear", "not_provided".
     * "not_provided": the job description gives no location or work arrangement.
     * "remote": the job is fully remote.
