@@ -8,7 +8,7 @@ import ollama
 
 from prompts import ANALYSIS_PROMPT, RANKING_PROMPT, SYSTEM
 
-DEFAULT_MODEL = os.environ.get("OLLAMA_MODEL", "llama3.2")
+DEFAULT_MODEL = os.environ.get("OLLAMA_MODEL", "qwen3:8b")
 MAX_CHARS = 8000  # per document, keeps the prompt inside the context window
 LIST_KEYS = ["matched_skills", "inferred_skills", "missing_qualifications",
              "relevant_experience", "recommendations", "suggested_keywords"]
