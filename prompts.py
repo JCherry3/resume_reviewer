@@ -11,13 +11,13 @@ SYSTEM = (
 ANALYSIS_PROMPT = """Review the RESUME against the JOB DESCRIPTION.
 
 Field rules:
-- "matched_skills": skills/technologies the JOB asks for that the RESUME explicitly mentions. Try rephrasing certian parts of the RESUME to find skills/technologies the JOB asks for.
-- "inferred_skills": be VERY conservative. Include a job-required skill here only if ALL of these are true: (1) it is explicitly listed in the job description; (2) it is NOT written in the resume; (3) after researching the experience listed on the RESUME it can be reasonably assumed that the candidate has it.
-- "missing_qualifications": skills/technologies the JOB asks for that are not included in matched_skills or inferred_skills. Try rephrasing parts of the RESUME to find a skill/technolgy before listing it here.
-- "relevant_experience": short descriptions of resume jobs/projects relevant to this position.
-- "recommendations": concrete, honest ways to improve the resume for this job (for example, stating inferred skills explicitly if the candidate really has them). Do not suggest claiming experience the candidate lacks. Do not suggest experience and skills listed in matched_skills, inferred_skills, or relevant_experience.
-- "suggested_keywords": important terms from the job description worth adding ONLY if the candidate truly has that experience. Do not list key words or phrases already found in the RESUME. Try rephrasing parts of the resume to find a keyword before listing it here.
-- "experience_relevance": integer 0-100, how relevant the items in matched_skills, inferred_skills, and relevant experience are to the JOB. Take off points for major skills/technologies in missing_qualifications.
+- "matched_skills": Skills/technologies the JOB asks for that the RESUME mentions. Try rephrasing said skills/technologies as well as the wording of the resume to find matches. No duplicates.
+- "inferred_skills": Skills/technologies the JOB asks for that you infer the candidate has based on the RESUME. No duplicates.
+- "missing_qualifications": Skills/technologies the JOB asks for that are not mentioned in matched_skills or inferred_skills. No duplicates.
+- "relevant_experience": Short descriptions of jobs/projects in the RESUME that are relevant to the JOB.
+- "recommendations": concrete, honest ways to improve the RESUME for this JOB (for example, stating inferred skills explicitly if the candidate really has them). Do not suggest claiming experience the candidate lacks. Do not suggest experience and skills listed in matched_skills, inferred_skills, or relevant_experience.
+- "suggested_keywords": Important terms from the JOB that are not referenced in the RESUME.
+- "experience_relevance": integer 0-100, how relevant the items in matched_skills, inferred_skills, and relevant_experience are to the JOB. Reduce the number for important skills/technologies in missing_qualifications.
 - "location_status": one of "remote", "onsite", "unclear", "not_provided".
     * "not_provided": the job description gives no location or work arrangement.
     * "remote": the job is fully remote.
@@ -35,10 +35,10 @@ Return ONLY a JSON object with exactly these keys:
   "relevant_experience": ["..."],
   "recommendations": ["..."],
   "suggested_keywords": ["..."],
-  "experience_relevance": 0,
-  "location_status": "not_provided",
-  "travel_hours": null,
-  "location_note": ""
+  "experience_relevance": ["..."],
+  "location_status": ["..."],
+  "travel_hours": ["..."],
+  "location_note": ["..."]
 }
 
 RESUME:
