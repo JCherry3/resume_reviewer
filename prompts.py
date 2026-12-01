@@ -11,19 +11,12 @@ SYSTEM = (
 ANALYSIS_PROMPT = """Review the RESUME against the JOB DESCRIPTION.
 
 Field rules:
-- "matched_skills": Skills/technologies the JOB asks for that you can assume the candidate has from reading the RESUME. No duplicates.
 - "relevant_experience": Short descriptions of jobs/projects in the RESUME that are relevant to the JOB.
-- "missing_qualifications": Skills/technologies the JOB asks for that are not mentioned in matched_skills. No duplicates.
+- "matched_skills": Skills/technologies the JOB asks for that the candidate likely has based on the RESUME and relevant_experience. (for example, if a job in relevant_experience would likely require a skill/technology, include it.)
+- "missing_qualifications": Skills/technologies the JOB asks for that are not implied in matched_skills or relevant_experience.
 - "recommendations": concrete, honest ways to improve the RESUME for this JOB (for example, stating inferred skills explicitly if the candidate really has them). Do not suggest claiming experience the candidate lacks. Do not suggest experience and skills listed in matched_skills, inferred_skills, or relevant_experience.
 - "suggested_keywords": Important terms from the JOB that are not referenced in the RESUME.
-- "experience_relevance": integer 0-100, how relevant the items in matched_skills and relevant_experience are to the JOB. Reduce the number for important skills/technologies in missing_qualifications. (for example, if a candidate has many matched_skills and relevant_experience plus no missing qualifications they should get 100)
-- "location_status": one of "remote", "onsite", "unclear", "not_provided".
-    * "not_provided": the job description gives no location or work arrangement.
-    * "remote": the job is fully remote.
-    * "onsite": the job is on-site or hybrid at a stated location AND the candidate's location is stated in the resume.
-    * "unclear": a job location is given but the candidate's location is not stated.
-- "travel_hours": only when location_status is "onsite": your best estimate of the one-way driving/commuting time in hours between the candidate's location and the job location (0 if the same city or area). Otherwise null.
-- "location_note": one short sentence about location fit (empty string if not_provided).
+- "experience_relevance": integer 0-100, how likely the candidate is to be a good fit at the JOB based upon relevevant_experience (positive impact), matched_skills (positive impact), and missing_qualifications (negative impact).
 
 Return ONLY a JSON object with exactly these keys:
 {
@@ -35,9 +28,6 @@ Return ONLY a JSON object with exactly these keys:
   "recommendations": ["..."],
   "suggested_keywords": ["..."],
   "experience_relevance": ["..."],
-  "location_status": ["..."],
-  "travel_hours": ["..."],
-  "location_note": ["..."]
 }
 
 RESUME:

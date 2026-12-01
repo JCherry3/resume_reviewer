@@ -73,9 +73,6 @@ if st.button("Analyze"):
         st.header(f"{title} ({r['match_score']}/100)")
         st.write(r["overall_assessment"])
         st.write(f"Requirement coverage: {r['skill_coverage']}% | Experience relevance: {r['experience_relevance']}")
-        if r["location_penalty"] > 0:
-            st.write(f"Estimated travel time: {r['travel_hours']:g} h "
-                     f"(-{r['location_penalty']:g} points)")
         for label, key in [("Matching skills (stated in resume)", "matched_skills"),
                            ("Missing or unclear qualifications", "missing_qualifications"),
                            ("Relevant experience", "relevant_experience"),
