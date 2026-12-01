@@ -35,10 +35,7 @@ jobs = []
 for i in range(int(n)):
     st.header(f"Job {i + 1}")
     title = st.text_input("Title", f"Job {i + 1}", key=f"title{i}")
-    location = st.text_input("Location (optional, e.g. Buffalo, NY or Remote)", key=f"loc{i}")
     text = doc_input("job description", f"job{i}", 150)
-    if location.strip() and text.strip():
-        text = f"Location: {location.strip()}\n{text}"
     jobs.append((title, text))
 
 if st.button("Analyze"):
