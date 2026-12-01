@@ -16,7 +16,7 @@ Field rules:
 - "missing_qualifications": Skills/technologies the JOB asks for that are not mentioned nor implied in matched_skills or relevant_experience.
 - "recommendations": concrete, honest ways to improve the RESUME for this JOB (for example, stating inferred skills explicitly if the candidate really has them). Do not suggest claiming experience the candidate lacks. Do not suggest experience and skills listed in matched_skills or relevant_experience.
 - "suggested_keywords": Important terms from the JOB that are not referenced in the RESUME.
-- "experience_relevance": integer 0-100, how likely the candidate is to be a good fit at the JOB based upon relevevant_experience (positive impact), matched_skills (positive impact), and missing_qualifications (negative impact).
+- "experience_relevance": integer 0-100, how well the candidate will fit at the JOB based upon information gathered.
 
 Return ONLY a JSON object with exactly these keys:
 {
