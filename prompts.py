@@ -15,7 +15,7 @@ Field rules:
 - "missing_qualifications": Skills/technologies/certifications the JOB asks for that are NOT mentioned nor implied in matched_skills or relevant_experience. Only list things the JOB description specifically asks for.
 - "recommendations": Concrete, honest ways to improve the RESUME for this JOB. Do not suggest claiming experience the candidate lacks. Do not suggest experience and skills listed in matched_skills or relevant_experience.
 - "suggested_keywords": Important terms from the JOB that are not mentioned in the RESUME.
-- "experience_relevance": Integer 0-100, how relevant is the relevant_experience to the JOB as a whole.
+- "experience_relevance": Integer 0-100, score out of 100 of how much the jobs/projects in relevant_experience transfer to the JOB description.
 
 Return ONLY a JSON object with exactly these keys:
 {
