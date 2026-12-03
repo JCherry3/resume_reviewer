@@ -16,8 +16,8 @@ def doc_input(label, key, height):
         st.caption(f"Typing is disabled while a file is uploaded. "
                    f"To type instead, remove the file (X) - this removes the uploaded {label}.")
     else:
-        st.caption(f"Typing here is only possible without an uploaded file. "
-                   f"Uploading a file will clear this text.")
+        st.caption("Typing here is only possible without an uploaded file. "
+                   "Uploading a file will clear this text.")
     text = st.text_area(
         f"Or type/paste {label}", height=height, key=text_key, disabled=f is not None,
         placeholder=(f"Disabled: a {label} file is uploaded. Remove the file to type."
@@ -62,15 +62,13 @@ if st.button("Analyze"):
     if why:
         st.write(why)
     st.caption("Score = 70% requirement coverage (stated + assumed skills) + 30% LLM-rated "
-               "experience relevance, minus up to 10 points for long travel time to the job "
-               "(none within 1 hour). Travel time is an LLM estimate. "
-               "It is a rough heuristic, not a validated probability of getting the job.")
+               "experience relevance")
 
     for title, r in results:
         st.header(f"{title} ({r['match_score']}/100)")
         st.write(r["overall_assessment"])
         st.write(f"Requirement coverage: {r['skill_coverage']}% | Experience relevance: {r['experience_relevance']}")
-        for label, key in [("Matching skills (stated in resume)", "matched_skills"),
+        for label, key in [("Matching skills", "matched_skills"),
                            ("Missing or unclear qualifications", "missing_qualifications"),
                            ("Relevant experience", "relevant_experience"),
                            ("Recommendations", "recommendations"),
