@@ -61,7 +61,7 @@ if st.button("Analyze"):
         st.write(f"{rank}. {title}: {r['match_score']}/100")
     if why:
         st.write(why)
-    st.caption("Score = 70% requirement coverage (stated + assumed skills) + 30% LLM-rated "
+    st.caption("Score = 70% requirement coverage (stated skills) + 30% LLM-rated "
                "experience relevance")
 
     for title, r in results:

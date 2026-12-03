@@ -10,9 +10,9 @@ from prompts import ANALYSIS_PROMPT, RANKING_PROMPT, SYSTEM
 
 DEFAULT_MODEL = os.environ.get("OLLAMA_MODEL", "phi3.5:3.8b-mini-instruct-q4_0")
 MAX_CHARS = 8000  # per document, keeps the prompt inside the context window
-LIST_KEYS = ["matched_skills", "inferred_skills", "missing_qualifications",
+LIST_KEYS = ["matched_skills", "missing_qualifications",
              "relevant_experience", "recommendations", "suggested_keywords"]
-MAX_ASSUMED = 3  # cap on assumed (inferred) skills per job
+
 
 
 # ---------- file handling ----------
@@ -83,33 +83,17 @@ def analyze(resume: str, job: str, model: str = DEFAULT_MODEL) -> dict:
         exp = 0
 
     # Hallucination check: a "matched" skill must literally appear in the resume.
-    # Ones that do not are treated as assumed (inferred) skills instead.
-    resume_lower = resume.lower()
-    verified = [s for s in result["matched_skills"] if s.lower() in resume_lower]
-    moved = [s for s in result["matched_skills"] if s not in verified]
+    # resume_lower = resume.lower()
+    # verified = [s for s in result["matched_skills"] if s.lower() in resume_lower]
+    verified = result["matched_skills"]
     result["matched_skills"] = verified
 
-    # Assumed skills must not also be listed as stated or missing.
     stated = {s.lower() for s in verified}
-    job_lower = job.lower()
-
-    def in_job(skill: str) -> bool:  # assumed skills must be asked for by the job
-        parts = [skill] + re.split(r"[/,]| and | or ", skill)
-        return any(p.strip().lower() in job_lower for p in parts if len(p.strip()) >= 2)
-
-    assumed = []
-    for s_ in result["inferred_skills"] + moved:
-        if (s_.lower() not in stated and in_job(s_)
-                and s_.lower() not in {a.lower() for a in assumed}):
-            assumed.append(s_)
-    assumed = assumed[:MAX_ASSUMED]
-    result["inferred_skills"] = assumed
-    assumed_l = {a.lower() for a in assumed}
     result["missing_qualifications"] = [m for m in result["missing_qualifications"]
-                                        if m.lower() not in assumed_l and m.lower() not in stated]
+                                        if m.lower() not in stated]
 
-    # Score = 70% requirement coverage (stated + assumed) + 30% experience relevance.
-    have = len(verified) + len(assumed)
+    # Score = 70% requirement coverage + 30% experience relevance.
+    have = len(verified)
     total = have + len(result["missing_qualifications"])
     coverage = have / total if total else 0.0
     score = 0.7 * coverage * 100 + 0.3 * exp
@@ -126,7 +110,7 @@ def explain_ranking(ranked: list, model: str = DEFAULT_MODEL) -> str:
     lines = []
     for i, (title, r) in enumerate(ranked, 1):
         line = (f"{i}. {title} (score {r['match_score']}) | candidate's relevant skills: "
-                f"{', '.join(r['matched_skills'] + r['inferred_skills']) or 'none listed'}")
+                f"{', '.join(r['matched_skills']) or 'none listed'}")
         lines.append(line)
     prompt = RANKING_PROMPT.replace("<<SUMMARY>>", "\n".join(lines))
     return _chat(prompt, model, as_json=False).strip()

@@ -21,7 +21,6 @@ Return ONLY a JSON object with exactly these keys:
 {
   "overall_assessment": "2-3 sentences",
   "matched_skills": ["..."],
-  "inferred_skills": ["..."],
   "missing_qualifications": ["..."],
   "relevant_experience": ["..."],
   "recommendations": ["..."],
