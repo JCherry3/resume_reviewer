@@ -12,19 +12,7 @@ DEFAULT_MODEL = os.environ.get("OLLAMA_MODEL", "phi3.5:3.8b-mini-instruct-q4_0")
 MAX_CHARS = 8000  # per document, keeps the prompt inside the context window
 LIST_KEYS = ["matched_skills", "inferred_skills", "missing_qualifications",
              "relevant_experience", "recommendations", "suggested_keywords"]
-LOCATION_STATUSES = {"remote", "onsite", "unclear", "not_provided"}
-FREE_TRAVEL_HOURS = 1.0   # no penalty up to this one-way travel time
-FULL_PENALTY_HOURS = 4.0  # penalty reaches its maximum at this travel time
-MAX_LOCATION_PENALTY = 10  # points
 MAX_ASSUMED = 3  # cap on assumed (inferred) skills per job
-
-
-def location_penalty(hours) -> float:
-    """0 within 1 hour; grows linearly to 10 points at 4 hours; never exceeds 10."""
-    if hours is None or hours <= FREE_TRAVEL_HOURS:
-        return 0.0
-    frac = (hours - FREE_TRAVEL_HOURS) / (FULL_PENALTY_HOURS - FREE_TRAVEL_HOURS)
-    return round(min(MAX_LOCATION_PENALTY, MAX_LOCATION_PENALTY * frac), 1)
 
 
 # ---------- file handling ----------
@@ -120,26 +108,11 @@ def analyze(resume: str, job: str, model: str = DEFAULT_MODEL) -> dict:
     result["missing_qualifications"] = [m for m in result["missing_qualifications"]
                                         if m.lower() not in assumed_l and m.lower() not in stated]
 
-    # Location: penalty depends on estimated travel time (see location_penalty).
-    status = str(data.get("location_status", "not_provided")).strip().lower()
-    result["location_status"] = status if status in LOCATION_STATUSES else "not_provided"
-    result["location_note"] = str(data.get("location_note", "")).strip()
-    try:
-        hours = float(data.get("travel_hours"))
-        hours = max(0.0, min(48.0, hours))
-    except (TypeError, ValueError):
-        hours = None
-    if result["location_status"] != "onsite":
-        hours = None
-    result["travel_hours"] = hours
-    result["location_penalty"] = location_penalty(hours)
-
-    # Score = 70% requirement coverage (stated + assumed) + 30% experience relevance,
-    # minus the travel-time location penalty (see README).
+    # Score = 70% requirement coverage (stated + assumed) + 30% experience relevance.
     have = len(verified) + len(assumed)
     total = have + len(result["missing_qualifications"])
     coverage = have / total if total else 0.0
-    score = 0.7 * coverage * 100 + 0.3 * exp - result["location_penalty"]
+    score = 0.7 * coverage * 100 + 0.3 * exp
     result["skill_coverage"] = round(coverage * 100)
     result["experience_relevance"] = exp
     result["match_score"] = max(0, min(100, round(score)))
@@ -154,8 +127,6 @@ def explain_ranking(ranked: list, model: str = DEFAULT_MODEL) -> str:
     for i, (title, r) in enumerate(ranked, 1):
         line = (f"{i}. {title} (score {r['match_score']}) | candidate's relevant skills: "
                 f"{', '.join(r['matched_skills'] + r['inferred_skills']) or 'none listed'}")
-        if r["location_penalty"] > 0:
-            line += f" | location penalty: {r['location_penalty']} points (long commute)"
         lines.append(line)
     prompt = RANKING_PROMPT.replace("<<SUMMARY>>", "\n".join(lines))
     return _chat(prompt, model, as_json=False).strip()
