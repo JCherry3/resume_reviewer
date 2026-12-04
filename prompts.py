@@ -25,7 +25,7 @@ Return ONLY a JSON object with exactly these keys:
   "relevant_experience": ["..."],
   "recommendations": ["..."],
   "suggested_keywords": ["..."],
-  "experience_relevance": ["..."],
+  "experience_relevance": 0,
 }
 
 RESUME:
