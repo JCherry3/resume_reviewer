@@ -62,7 +62,8 @@ if st.button("Analyze"):
     if why:
         st.write(why)
     st.caption("Score = 70% requirement coverage (stated skills) + 30% LLM-rated "
-               "experience relevance")
+               "experience relevance. This is a rough heuristic and cannot be used "
+               "to determine your actual fit for a position.")
 
     for title, r in results:
         st.header(f"{title} ({r['match_score']}/100)")
