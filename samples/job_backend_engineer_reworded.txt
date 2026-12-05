@@ -1,0 +1,19 @@
+Junior Server-Side Developer
+Contoso Systems - Buffalo, NY (Hybrid)
+(SYNTHETIC JOB DESCRIPTION FOR TESTING)
+
+Who you are
+- You write clean code in a general-purpose scripting language such as Python.
+- You have built and consumed RESTful web services.
+- You are comfortable with relational databases and writing queries, ideally with Postgres.
+- You have used containerization tools to package applications.
+- You use a distributed source control system every day.
+- You write automated tests for your code.
+- You have worked with automated build and deployment workflows.
+
+Nice to have
+- Exposure to a major cloud platform.
+
+What you will do
+- Build and maintain backend services and database queries.
+- Write tests and documentation, and review teammates' code in an Agile team.

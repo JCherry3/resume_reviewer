@@ -1,0 +1,19 @@
+Data Analyst
+Globex Analytics - Rochester, NY (Hybrid)
+(SYNTHETIC JOB DESCRIPTION FOR TESTING)
+
+Requirements
+- Strong SQL skills for querying and reporting
+- Experience building dashboards in Tableau or Power BI
+- Proficiency in Excel
+- Experience cleaning and transforming data with Python or R
+- Working knowledge of statistics, including hypothesis testing
+- Ability to communicate findings to non-technical audiences
+
+Preferred
+- Experience with A/B testing
+- Experience with machine learning libraries
+
+Responsibilities
+- Build recurring reports and dashboards for business teams.
+- Investigate data quality issues and document findings.

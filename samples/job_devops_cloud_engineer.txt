@@ -1,0 +1,16 @@
+Cloud / DevOps Engineer
+Skyline Cloud Services - Buffalo, NY (On-site)
+(SYNTHETIC JOB DESCRIPTION FOR TESTING)
+
+Requirements
+- Hands-on experience with AWS (EC2, S3, IAM)
+- Experience orchestrating containers with Kubernetes
+- Infrastructure as code with Terraform
+- Experience building CI/CD pipelines
+- Experience with Docker
+- Comfortable with Linux and Bash scripting
+- AWS Certified Solutions Architect or Certified Kubernetes Administrator (CKA)
+
+Responsibilities
+- Maintain cloud infrastructure and deployment pipelines.
+- Monitor services and respond to incidents.

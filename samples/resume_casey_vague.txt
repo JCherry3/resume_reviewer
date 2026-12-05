@@ -1,0 +1,20 @@
+Casey Lee
+Amherst, NY | casey.lee@example.com
+(SYNTHETIC RESUME FOR TESTING - NOT A REAL PERSON)
+
+EDUCATION
+B.S. in Computer Science, Example State University - Expected May 2027
+
+SKILLS
+Programming languages, databases, web technologies, version tracking, teamwork, problem solving
+
+EXPERIENCE
+Part-Time Developer, Local Small Business - 2025 to Present
+- Worked on the company website and fixed bugs.
+- Helped with deployments when needed.
+- Worked with databases to keep customer information up to date.
+
+PROJECTS
+Class Project
+- Built an app with a team of four for a software course.
+- Responsible for part of the backend.

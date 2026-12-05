@@ -1,0 +1,32 @@
+Alex Morgan
+Buffalo, NY | alex.morgan@example.com | github.com/example-alexm
+(SYNTHETIC RESUME FOR TESTING - NOT A REAL PERSON)
+
+SKILLS
+Languages: Python, Java, SQL, JavaScript (basic)
+Frameworks and APIs: Flask, REST APIs
+Databases: Postgres, SQLite
+Tools: Git, Docker, GitHub Actions, Linux, pytest
+
+PROJECTS
+Course Scheduler Web App (Python, Flask, Postgres)
+- Web application that lets students build conflict-free class schedules; used by 40 classmates in a pilot.
+- Designed the database schema and wrote unit tests with pytest.
+
+Chess Engine (Java)
+- Implemented move generation and a minimax search with alpha-beta pruning.
+
+EXPERIENCE
+Software Engineering Intern, Acme Software - Summer 2025
+- Built and documented 8 Flask REST endpoints for an internal inventory service.
+- Wrote Postgres queries and added indexes that cut a slow report from 6 seconds to 2 seconds.
+- Containerized the service with Docker for consistent local and staging environments.
+- Set up a GitHub Actions workflow that ran pytest on every pull request.
+- Worked in an Agile team of 6 using Git branches and code reviews.
+
+Teaching Assistant, Intro to Programming - Fall 2024
+- Held weekly office hours and graded Python assignments for 80 students.
+
+EDUCATION
+B.S. in Computer Science, Example State University - May 2026
+GPA: 3.6/4.0. Relevant coursework: Data Structures, Algorithms, Databases, Operating Systems, Software Engineering.

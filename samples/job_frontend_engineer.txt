@@ -1,0 +1,18 @@
+Frontend Engineer (Entry Level)
+Pixel & Pine - Remote
+(SYNTHETIC JOB DESCRIPTION FOR TESTING)
+
+Requirements
+- Proficiency in JavaScript and TypeScript
+- Experience building user interfaces with React
+- Strong HTML and CSS skills, including responsive design
+- Experience using Git
+- Experience testing front-end code (Jest or similar)
+
+Preferred
+- Experience with accessibility standards (WCAG)
+- Familiarity with Figma
+
+Responsibilities
+- Turn design mockups into responsive, accessible web pages.
+- Work with designers and backend engineers on new features.

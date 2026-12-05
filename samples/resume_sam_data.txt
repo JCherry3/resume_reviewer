@@ -1,0 +1,30 @@
+Sam Rivera
+Rochester, NY | sam.rivera@example.com | linkedin.com/in/example-samr
+(SYNTHETIC RESUME FOR TESTING - NOT A REAL PERSON)
+
+EDUCATION
+B.S. in Statistics, Example State University - May 2025
+Relevant coursework: Regression Analysis, Experimental Design, Probability, Data Visualization.
+
+SKILLS
+Languages: Python, R, SQL
+Libraries: pandas, NumPy, scikit-learn, ggplot2
+Tools: Tableau, Excel (pivot tables, VLOOKUP), Jupyter
+Statistics: hypothesis testing, linear and logistic regression, A/B test analysis
+
+EXPERIENCE
+Data Analyst Intern, Globex Analytics - Summer 2025
+- Built 4 Tableau dashboards tracking weekly sales performance for the regional sales team.
+- Cleaned and merged datasets of about 2 million rows with pandas, removing duplicate and inconsistent records.
+- Wrote SQL reports that replaced a manual Excel process and saved the team roughly 5 hours per week.
+- Presented findings to non-technical stakeholders in weekly meetings.
+
+Statistics Tutor, University Learning Center - 2023 to 2025
+- Tutored undergraduates in introductory statistics and R.
+
+PROJECTS
+Housing Price Prediction (Python, scikit-learn)
+- Trained and compared linear regression and random forest models on a public housing dataset.
+
+Campus Survey Analysis (R)
+- Analyzed responses from 600 students and ran an A/B test on two versions of a survey invitation.

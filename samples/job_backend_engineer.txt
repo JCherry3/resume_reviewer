@@ -1,0 +1,23 @@
+Backend Software Engineer (Entry Level)
+Northwind Software - Buffalo, NY (Hybrid)
+(SYNTHETIC JOB DESCRIPTION FOR TESTING)
+
+About the role
+We are looking for a junior backend engineer to help build and maintain the services behind our logistics platform.
+
+Requirements
+- Proficiency in Python
+- Experience designing and building REST APIs
+- Strong SQL skills and experience with PostgreSQL
+- Experience with Docker
+- Experience using Git for version control
+- Experience writing unit tests
+- Familiarity with CI/CD pipelines
+
+Preferred
+- Experience with AWS
+
+Responsibilities
+- Build and maintain API endpoints and database queries.
+- Write tests and documentation for new features.
+- Participate in code reviews and sprint planning.
