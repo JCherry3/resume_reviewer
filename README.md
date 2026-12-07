@@ -24,6 +24,7 @@ This is a rough heuristic from a small model, not a validated probability of get
 
 ## Job Comparisons
 Each job is analyzed separately against the resume, jobs are ranked by score, and one extra LLM call explains why the top job is the strongest match (strengths only; missing skills are not mentioned in the summary).
+After each analysis run, the app unloads the model from memory to free RAM. The Ollama server remains running.
 
 ## Non-Trivial Input behavior
 For the resume and each job description, uploading a file clears and disables the text box; remove the file to type again.
