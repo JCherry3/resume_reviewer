@@ -11,7 +11,7 @@ ANALYSIS_PROMPT = """Review the RESUME against the JOB DESCRIPTION.
 
 Field rules:
 - "relevant_experience": List of jobs/projects in the RESUME that are relevant to the JOB.
-- "matched_skills": All skills, technologies, and certifications the candidate has or likely has that are relevant to the JOB.
+- "matched_skills": All skills, technologies, and certifications the candidate has or likely has that are relevant to the JOB. They must be relevant to the JOB.
 - "missing_qualifications": Skills/technologies/certifications the JOB asks for that are NOT mentioned nor implied in matched_skills or relevant_experience. Only list things the JOB description specifically asks for.
 - "recommendations": Concrete, honest ways to improve the RESUME for this JOB. Do not suggest claiming experience the candidate lacks. Do not suggest experience and skills listed in matched_skills or relevant_experience.
 - "suggested_keywords": Important terms from the JOB that are not mentioned in the RESUME.
