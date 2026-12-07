@@ -47,11 +47,13 @@ if st.button("Analyze"):
     try:
         for i, (title, text) in enumerate(jobs):
             with st.spinner(f"Analyzing {title}..."):
-                results.append((title, analyze(resume, text, DEFAULT_MODEL)))
+                results.append((title, analyze(
+                    resume, text, DEFAULT_MODEL,
+                    unload_after=len(jobs) == 1 and i == len(jobs) - 1)))
             bar.progress((i + 1) / len(jobs))
         results.sort(key=lambda x: x[1]["match_score"], reverse=True)
         with st.spinner("Comparing jobs..."):
-            why = explain_ranking(results, DEFAULT_MODEL)
+            why = explain_ranking(results, DEFAULT_MODEL, unload_after=True)
     except Exception as e:
         st.error(f"Error: {e}. Is Ollama running and the model downloaded?")
         st.stop()

@@ -3,6 +3,7 @@ import io
 import json
 import os
 import re
+from typing import Optional
 
 import ollama
 
@@ -41,13 +42,15 @@ def _parse_json(text: str) -> dict:
         raise
 
 
-def _chat(prompt: str, model: str, as_json: bool) -> str:
+def _chat(prompt: str, model: str, as_json: bool,
+          keep_alive: Optional[int] = None) -> str:
     resp = ollama.chat(
         model=model,
         messages=[{"role": "system", "content": SYSTEM},
                   {"role": "user", "content": prompt}],
         format="json" if as_json else "",
         options={"temperature": 0, "seed": 42, "num_ctx": 8192},  # deterministic-ish
+        keep_alive=keep_alive,
     )
     return resp["message"]["content"]
 
@@ -59,7 +62,8 @@ def _as_str_list(value) -> list:
 
 
 # ---------- analysis + scoring ----------
-def analyze(resume: str, job: str, model: str = DEFAULT_MODEL) -> dict:
+def analyze(resume: str, job: str, model: str = DEFAULT_MODEL,
+            unload_after: bool = False) -> dict:
     """Analyze one resume against one job. Returns structured dict with a match score."""
     prompt = (ANALYSIS_PROMPT
               .replace("<<RESUME>>", resume[:MAX_CHARS])
@@ -67,7 +71,8 @@ def analyze(resume: str, job: str, model: str = DEFAULT_MODEL) -> dict:
     data = None
     for _ in range(2):  # retry once on malformed JSON
         try:
-            data = _parse_json(_chat(prompt, model, as_json=True))
+            data = _parse_json(_chat(
+                prompt, model, as_json=True, keep_alive=0 if unload_after else None))
             break
         except json.JSONDecodeError:
             continue
@@ -103,7 +108,8 @@ def analyze(resume: str, job: str, model: str = DEFAULT_MODEL) -> dict:
     return result
 
 
-def explain_ranking(ranked: list, model: str = DEFAULT_MODEL) -> str:
+def explain_ranking(ranked: list, model: str = DEFAULT_MODEL,
+                    unload_after: bool = False) -> str:
     """ranked: list of (title, result) sorted best first. Returns a short explanation."""
     if len(ranked) < 2:
         return ""
@@ -113,4 +119,5 @@ def explain_ranking(ranked: list, model: str = DEFAULT_MODEL) -> str:
                 f"{', '.join(r['matched_skills']) or 'none listed'}")
         lines.append(line)
     prompt = RANKING_PROMPT.replace("<<SUMMARY>>", "\n".join(lines))
-    return _chat(prompt, model, as_json=False).strip()
+    return _chat(
+        prompt, model, as_json=False, keep_alive=0 if unload_after else None).strip()
